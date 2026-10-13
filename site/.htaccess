@@ -8,3 +8,12 @@ RewriteRule ^ https://infinite-box.co%{REQUEST_URI} [L,R=301]
 
 # Automatic sitemap: sitemap.php serves sitemap.xml's pages plus the live active products.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Product and shop pages filled in on the server (title, photo, price, Product data, product links)
+# for search engines and link previews; product.php / shop.php serve the plain page if Supabase
+# can't be reached.
+RewriteRule ^(th/)?product\.html$ product.php [L,QSA]
+RewriteRule ^(th/)?shop\.html$ shop.php [L,QSA]
+
+# Hostinger's own 404 page leads nowhere; ours links back to the shop.
+ErrorDocument 404 /404.html

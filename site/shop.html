@@ -72,7 +72,8 @@
     });
 
     function load() {
-      grid.innerHTML = '<p class="grid-status">' + ibT("Loading products…") + '</p>';
+      // shop.php already put the products here (real links for crawlers); keep them while loading.
+      if (!grid.hasAttribute("data-prerendered")) grid.innerHTML = '<p class="grid-status">' + ibT("Loading products…") + '</p>';
       Promise.all([loadProducts(), loadCategories()]).then(function (r) {
         // Every configured category is shown so customers can see the range; any category
         // only present on a product is appended.

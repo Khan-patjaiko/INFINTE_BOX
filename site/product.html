@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="page-title">Product — Infinite Box</title>
 <meta name="description" id="page-description" content="Product details, specifications and pricing for 3D printed parts from Infinite Box.">
-<!-- No static canonical/og:url: each product sets its own (product.html?id=<slug>) once loaded. -->
+<!-- No static canonical/og:url: product.php (via .htaccess) fills them in per product on the server;
+     the script below also sets them, for when the page is served without product.php. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Infinite Box">
 <meta property="og:title" content="Product — Infinite Box">
@@ -50,7 +51,8 @@
     var detail = document.getElementById("product-detail");
 
     function load() {
-      detail.innerHTML = '<p class="grid-status">' + ibT("Loading…") + '</p>';
+      // product.php already put the product here; keep it visible until the full version renders.
+      if (!detail.hasAttribute("data-prerendered")) detail.innerHTML = '<p class="grid-status">' + ibT("Loading…") + '</p>';
       loadProducts().then(function () {
         if (!PRODUCTS.length) {
           detail.innerHTML = '<p class="grid-status">' + ibT("No products available yet — <a href=\"custom.html\">request a custom part</a> instead.") + '</p>';
@@ -91,10 +93,11 @@
         };
         if (offer["@type"] === "Offer") { offer.price = p.priceMin.toFixed(2); }
         else { offer.lowPrice = p.priceMin.toFixed(2); offer.highPrice = p.priceMax.toFixed(2); offer.offerCount = p.variants.length; }
+        // product.php's version (with shipping, returns and breadcrumbs) wins when present.
         var ld = document.getElementById("product-jsonld") || document.head.appendChild(document.createElement("script"));
         ld.id = "product-jsonld";
         ld.type = "application/ld+json";
-        ld.textContent = JSON.stringify({
+        if (!ld.hasAttribute("data-server")) ld.textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Product",
           name: p.name,
