@@ -78,7 +78,7 @@ const TOKEN = /<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/st
 
 function rewriteUrls(tag) {
   // Relative asset paths move one level up; page links (shop.html) stay inside /th/.
-  return tag.replace(/\b(src|href)="assets\//g, '$1="../assets/');
+  return tag.replace(/\b(src|href|data-full)="assets\//g, '$1="../assets/');
 }
 
 function transformTag(tag, page) {

@@ -73,8 +73,7 @@ function ib_card($r, $th, $t) {
   return '<a class="product-card' . ($soldOut ? ' sold-out' : '') . '" href="product.html?id=' . h(rawurlencode($r['slug'])) . '">'
     . '<div class="product-thumb">' . ($imgs ? '<img src="' . h(ib_img_src($imgs[0])) . '" alt="' . h($name) . '" loading="lazy">' : '')
     . ($soldOut ? '<span class="sold-out-badge">' . h($t('Sold out')) . '</span>' : '') . '</div>'
-    . '<div class="product-body"><div class="product-row"><div><p class="product-name">' . h($name) . '</p>'
-    . '<span class="product-material">' . h($r['material'] ?? '') . '</span></div>'
-    . '<p class="product-price">' . h(ib_price_text($r)) . '</p></div></div>'
-    . '<div class="product-underline"></div></a>';
+    . '<div class="product-body"><p class="product-name">' . h($name) . '</p>'
+    . (($r['material'] ?? '') !== '' ? '<span class="product-material">' . h($r['material']) . '</span>' : '')
+    . '<p class="product-price">' . h(ib_price_text($r)) . '</p></div></a>';
 }

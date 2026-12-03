@@ -151,5 +151,15 @@ window.IB_TH = {
   "Status": "สถานะ",
   "Continue shopping": "ช้อปต่อ",
   "No order specified.": "ไม่ได้ระบุคำสั่งซื้อ",
-  "We couldn't find that order. If you just checked out, give it a moment and refresh.": "ไม่พบคำสั่งซื้อนี้ หากคุณเพิ่งชำระเงิน กรุณารอสักครู่แล้วรีเฟรชหน้า"
+  "We couldn't find that order. If you just checked out, give it a moment and refresh.": "ไม่พบคำสั่งซื้อนี้ หากคุณเพิ่งชำระเงิน กรุณารอสักครู่แล้วรีเฟรชหน้า",
+  "Search products": "ค้นหาสินค้า",
+  "Search": "ค้นหา",
+  "Categories": "หมวดหมู่สินค้า",
+  "Results for “{q}”": "ผลการค้นหา “{q}”",
+  "Clear search": "ล้างการค้นหา",
+  "No products match your search.": "ไม่พบสินค้าที่ตรงกับคำค้นหา",
+  "Close": "ปิด",
+  "Our work": "ผลงานของเรา",
+  "Show more": "ดูเพิ่มเติม",
+  "Show less": "ย่อลง"
 };

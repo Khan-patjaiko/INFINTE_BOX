@@ -161,7 +161,18 @@
     "Status": "สถานะ",
     "Continue shopping": "ช้อปต่อ",
     "No order specified.": "ไม่ได้ระบุคำสั่งซื้อ",
-    "We couldn't find that order. If you just checked out, give it a moment and refresh.": "ไม่พบคำสั่งซื้อนี้ หากคุณเพิ่งชำระเงิน กรุณารอสักครู่แล้วรีเฟรชหน้า"
+    "We couldn't find that order. If you just checked out, give it a moment and refresh.": "ไม่พบคำสั่งซื้อนี้ หากคุณเพิ่งชำระเงิน กรุณารอสักครู่แล้วรีเฟรชหน้า",
+
+    "Search products": "ค้นหาสินค้า",
+    "Search": "ค้นหา",
+    "Categories": "หมวดหมู่สินค้า",
+    "Results for “{q}”": "ผลการค้นหา “{q}”",
+    "Clear search": "ล้างการค้นหา",
+    "No products match your search.": "ไม่พบสินค้าที่ตรงกับคำค้นหา",
+    "Close": "ปิด",
+    "Our work": "ผลงานของเรา",
+    "Show more": "ดูเพิ่มเติม",
+    "Show less": "ย่อลง"
   },
 
   "html": {
@@ -391,6 +402,9 @@
     "Checkout cancelled": "ยกเลิกการชำระเงินแล้ว",
     "No payment was taken and your cart is still saved. You can pick up where you left off whenever you're ready.": "ยังไม่มีการตัดเงิน และสินค้าในตะกร้ายังถูกบันทึกไว้ กลับมาทำรายการต่อได้ทุกเมื่อที่พร้อม",
     "Back to cart": "กลับไปที่ตะกร้า",
-    "Keep shopping": "ช้อปต่อ"
+    "Keep shopping": "ช้อปต่อ",
+
+    "Infinite Box screen mount phone holder on a Mazda3 BN, phone showing navigation beside the car screen": "ที่ยึดโทรศัพท์ติดข้างจอ Mazda3 BN โดย Infinite Box ใช้นำทางคู่กับจอรถ",
+    "Mazda3 BN screen mount phone holder beside the car screen": "ที่ยึดโทรศัพท์ติดข้างจอ Mazda3 BN"
   }
 }

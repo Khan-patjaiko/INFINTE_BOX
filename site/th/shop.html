@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://infinite-box.co/assets/img/logo-dark.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/img/icon-dark.png">
-<link rel="stylesheet" href="../assets/css/styles.css?v=20">
+<link rel="stylesheet" href="../assets/css/styles.css?v=23">
 </head>
 <body>
 
@@ -43,24 +43,44 @@
 <div id="footer-placeholder"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
-<script src="../assets/js/i18n-th.js?v=20"></script>
-<script src="../assets/js/i18n.js?v=20"></script>
+<script src="../assets/js/i18n-th.js?v=23"></script>
+<script src="../assets/js/i18n.js?v=23"></script>
 <script src="../assets/js/config.js?v=20"></script>
 <script src="../assets/js/supabase-client.js?v=20"></script>
-<script src="../assets/js/products.js?v=20"></script>
+<script src="../assets/js/products.js?v=23"></script>
 <script src="../assets/js/icons.js?v=20"></script>
 <script src="../assets/js/main.js?v=20"></script>
 <script src="../assets/js/auth.js?v=20"></script>
-<script src="../assets/js/partials.js?v=20"></script>
+<script src="../assets/js/partials.js?v=23"></script>
 <script>
   (function () {
     var filterBar = document.getElementById("filter-bar");
     var grid = document.getElementById("shop-product-grid");
+    // The header search (?q=) and Categories menu (?cat=) land here.
+    var params = new URLSearchParams(location.search);
+    var query = (params.get("q") || "").trim();
+    var wantCat = params.get("cat");
+    if (query) {
+      var note = document.createElement("p");
+      note.className = "search-note";
+      note.textContent = ibT("Results for “{q}”", { q: query });
+      var clear = document.createElement("a");
+      clear.href = "shop.html";
+      clear.textContent = ibT("Clear search");
+      note.appendChild(clear);
+      filterBar.parentNode.insertBefore(note, filterBar.nextSibling);
+    }
+    function matchesQuery(p) {
+      if (!query) return true;
+      var q = query.toLowerCase();
+      return [p.name, p.material, p.category, ibT(p.category || "")].some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+    }
 
     function renderGrid(category) {
-      var items = category === "All" ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category === category; });
+      var items = (category === "All" ? PRODUCTS : PRODUCTS.filter(function (p) { return p.category === category; })).filter(matchesQuery);
       grid.innerHTML = items.length
         ? items.map(productCardHTML).join("")
+        : query ? '<p class="grid-status">' + ibT("No products match your search.") + '</p>'
         : '<p class="grid-status">' + ibT("Nothing in this category yet — <a href=\"custom.html\">request a custom part</a> and we will print it.") + '</p>';
     }
 
@@ -81,11 +101,12 @@
         var ordered = r[1].slice();
         PRODUCTS.forEach(function (p) { if (p.category && ordered.indexOf(p.category) === -1) ordered.push(p.category); });
         var categories = ["All"].concat(ordered);
-        filterBar.innerHTML = categories.map(function (c, i) {
-          return '<button class="filter-chip' + (i === 0 ? ' active' : '') + '" data-category="' + ibEscape(c) + '">' + ibEscape(ibT(c)) + '</button>';
+        var start = categories.indexOf(wantCat) > 0 ? wantCat : "All";
+        filterBar.innerHTML = categories.map(function (c) {
+          return '<button class="filter-chip' + (c === start ? ' active' : '') + '" data-category="' + ibEscape(c) + '">' + ibEscape(ibT(c)) + '</button>';
         }).join("");
 
-        renderGrid("All");
+        renderGrid(start);
       }).catch(function () {
         grid.innerHTML = loadErrorHTML(ibT("Couldn't load products."));
       });

@@ -22,7 +22,7 @@
     }).join("");
     return '<header class="site-header admin-header">' +
       '<div class="header-inner">' +
-        '<a class="brand" href="index.html"><img src="../assets/img/icon-light.png" alt=""><span class="wordmark">INFINITE BOX</span><span class="admin-tag">Admin</span></a>' +
+        '<a class="brand" href="index.html"><img src="../assets/img/icon-dark.png" alt=""><span class="wordmark">INFINITE BOX</span><span class="admin-tag">Admin</span></a>' +
         '<nav class="admin-nav" aria-label="Admin navigation">' + links + "</nav>" +
         '<div class="header-actions">' +
           '<a class="store-link" href="../index.html">View store</a>' +

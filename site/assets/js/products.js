@@ -143,11 +143,11 @@ function productThumbHTML(p) {
 function productCardHTML(p) {
   return '<a class="product-card' + (p.soldOut ? " sold-out" : "") + '" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
     '<div class="product-thumb">' + productThumbHTML(p) + (p.soldOut ? '<span class="sold-out-badge">' + ibT("Sold out") + '</span>' : "") + '</div>' +
-    '<div class="product-body"><div class="product-row">' +
-      '<div><p class="product-name">' + ibEscape(p.name) + '</p>' +
-      '<span class="product-material">' + ibEscape(p.material) + '</span></div>' +
+    // Name (2 lines), material tag, then the price at the bottom of the card.
+    '<div class="product-body">' +
+      '<p class="product-name">' + ibEscape(p.name) + '</p>' +
+      (p.material ? '<span class="product-material">' + ibEscape(p.material) + '</span>' : '') +
       '<p class="product-price">' + formatPriceRange(p) + '</p>' +
-    '</div></div>' +
-    '<div class="product-underline"></div>' +
+    '</div>' +
   '</a>';
 }
