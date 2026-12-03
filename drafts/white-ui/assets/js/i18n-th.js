@@ -7,6 +7,8 @@ window.IB_TH = {
   "Results for “{q}”": "ผลการค้นหา “{q}”",
   "Clear search": "ล้างการค้นหา",
   "No products match your search.": "ไม่พบสินค้าที่ตรงกับคำค้นหา",
+  "Close": "ปิด",
+  "Our work": "ผลงานของเรา",
   "Account": "บัญชีของฉัน",
   "Log in": "เข้าสู่ระบบ",
   "Language": "ภาษา",
