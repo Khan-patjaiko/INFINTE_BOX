@@ -1478,3 +1478,8 @@ body { font-size: 15px; }
 .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 640px) { .lb-nav { top: auto; bottom: 16px; transform: none; } .lb-prev { left: calc(50% - 56px); } .lb-next { right: calc(50% - 56px); } }
+
+/* Our work: only full rows show; "Show more" reveals the rest (index.html script) */
+.work-grid li[hidden] { display: none; }
+.work-more-row { display: flex; justify-content: center; margin-top: 20px; }
+.work-more-row[hidden] { display: none; }

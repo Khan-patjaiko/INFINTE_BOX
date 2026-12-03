@@ -275,6 +275,39 @@
     restart();
   })();
 
+  // Our work: show only full rows; a "Show more" button reveals the rest (and "Show less" folds it back).
+  (function () {
+    var grid = document.querySelector(".work-grid");
+    if (!grid) return;
+    var items = Array.prototype.slice.call(grid.children);
+    var expanded = false;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-outline work-more";
+    btn.setAttribute("aria-expanded", "false");
+    var wrap = document.createElement("div");
+    wrap.className = "work-more-row";
+    wrap.appendChild(btn);
+    grid.parentNode.insertBefore(wrap, grid.nextSibling);
+    function layout() {
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+      var full = Math.floor(items.length / cols) * cols || items.length;
+      var hidden = items.length - full;
+      items.forEach(function (li, i) { li.hidden = !expanded && i >= full; });
+      wrap.hidden = hidden === 0;
+      btn.textContent = expanded ? ibT("Show less") : ibT("Show more") + " (" + hidden + ")";
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+    btn.addEventListener("click", function () {
+      expanded = !expanded;
+      layout();
+      if (!expanded) grid.scrollIntoView({ block: "nearest" });
+    });
+    var t;
+    window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(layout, 100); });
+    layout();
+  })();
+
   // Our work: tap/click a photo to see it large (lightbox with arrows, swipe, Esc to close).
   (function () {
     var imgs = Array.prototype.slice.call(document.querySelectorAll(".work-grid img"));

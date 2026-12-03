@@ -9,6 +9,8 @@ window.IB_TH = {
   "No products match your search.": "ไม่พบสินค้าที่ตรงกับคำค้นหา",
   "Close": "ปิด",
   "Our work": "ผลงานของเรา",
+  "Show more": "ดูเพิ่มเติม",
+  "Show less": "ย่อลง",
   "Account": "บัญชีของฉัน",
   "Log in": "เข้าสู่ระบบ",
   "Language": "ภาษา",
