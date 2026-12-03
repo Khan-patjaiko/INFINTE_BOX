@@ -52,7 +52,7 @@ Check right after: <https://infinite-box.co/shop.html> and a product page load n
 1. Owner uploads step 1 + step 2, then Claude verifies live (and resubmits the sitemap / IndexNow if wanted).
 2. Owner proofreads the new Thai strings: ค้นหาสินค้า, ค้นหา, หมวดหมู่สินค้า, ผลการค้นหา “…”, ล้างการค้นหา, ไม่พบสินค้าที่ตรงกับคำค้นหา, ปิด, ดูเพิ่มเติม, ย่อลง, and the two Mazda3 BN photo descriptions.
 3. Four Our work photos only exist at 600px (BMW E90 insert ×2, cup holder tray, W201 cup holder) and look soft when enlarged — send the originals for 1080px copies.
-4. `push main` when the owner says so (local `main` is ahead; tag `dark-ui-final` is local only).
+4. ~~push main~~ done 2026-12-03 (`7390e49..017d82e`); tag `dark-ui-final` is local only.
 5. Carried over: owner proofreads `i18n/th.json`; Rich Results Test; email spam re-check; orphan Storage image; FTP credentials for `deploy.sh`.
 
 ## Next session (#23) options
