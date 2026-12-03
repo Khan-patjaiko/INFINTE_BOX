@@ -1433,3 +1433,21 @@ body { font-size: 15px; }
   background: hsl(var(--foreground)); color: hsl(var(--card)); font-size: 12px; font-weight: 600;
   box-shadow: var(--shadow-hover); pointer-events: none;
 }
+
+/* Hero slideshow, smaller and swipeable: square photo inset in the banner card (photos carry
+   text, so they stay square rather than cropped); touch-action lets the page scroll vertically
+   while a sideways swipe changes the photo (index.html script). */
+.hero-media { padding: 0 16px 16px; }
+.hero-frame {
+  aspect-ratio: 1; height: auto; border-radius: var(--radius);
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.hero-frame:active { cursor: grabbing; }
+.hero-slide { -webkit-user-drag: none; pointer-events: none; }
+.hero-dots { position: static; margin-top: 8px; }
+.hero-dot::before { background: hsl(var(--foreground) / 0.25); box-shadow: none; }
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr auto; align-items: center; }
+  .hero-media { padding: 28px 28px 20px 0; }
+  .hero-frame { width: min(440px, 36vw); height: auto; aspect-ratio: 1; }
+}
