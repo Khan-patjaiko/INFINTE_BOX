@@ -106,9 +106,11 @@ E-Commerce Web/
 ├── docs/ARCHITECTURE.md           Four-layer architecture reference
 ├── coming-soon/index.html         Standalone pre-launch page — served 2026-09-21 → 2026-10-06, retired when the store went live
 ├── Example/                       Original Airo export (reference only)
-├── .claude/launch.json            preview servers: infinite-box-site :8790, infinite-box-coming-soon :8791
-├── HANDOVER_21.md                 Latest session handover
-└── docs/handovers/                Older handovers #1–#20
+├── drafts/white-ui/               White UI draft (Handover #22) — superseded by site/, never deploy
+├── deploy/                        Upload zips + rollback .htaccess (git-ignored, rebuilt per release)
+├── .claude/launch.json            preview servers: infinite-box-site :8790, infinite-box-coming-soon :8791, infinite-box-white-draft :8793
+├── HANDOVER_22.md                 Latest session handover
+└── docs/handovers/                Older handovers #1–#21
 
 Supabase (project ptwfidmlnuggxvqhimhe, ap-southeast-1)
 ├── Tables: profiles, products (+stock), orders (+stock_applied_at), order_items, quote_requests (+quoted_price_cents, admin_note), contact_messages (+is_read), store_settings (shipping_cents, product_categories, intl_zone_fees, intl_country_zones), site_events (anonymous visit stats; anon insert, admin read) (RLS on all; admins can update orders/quotes/messages)
